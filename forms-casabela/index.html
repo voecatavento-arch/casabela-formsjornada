@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aplique para seu projeto · Casa Bela — por Luane Melo</title>
+<meta name="description" content="Projetos para quem cansou de casas quadradas. Arquitetura tradicional com lógica de obra. Aplique para o seu projeto." />
+
+<style>
+/* ============================ FONTES ============================ */
+@font-face{ font-family:"Mirage"; src:url("assets/fonts/Mirage-Regular.otf") format("opentype"); font-weight:400; font-display:swap; }
+@font-face{ font-family:"Mirage"; src:url("assets/fonts/Mirage-Medium.otf") format("opentype"); font-weight:500; font-display:swap; }
+@font-face{ font-family:"Montserrat"; src:url("assets/fonts/Montserrat-Light.ttf") format("truetype"); font-weight:300; font-display:swap; }
+@font-face{ font-family:"Montserrat"; src:url("assets/fonts/Montserrat-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+@font-face{ font-family:"Montserrat"; src:url("assets/fonts/Montserrat-Medium.ttf") format("truetype"); font-weight:500; font-display:swap; }
+@font-face{ font-family:"Edwardian"; src:url("assets/fonts/Edwardian.ttf") format("truetype"); font-weight:400; font-display:swap; }
+
+/* ============================ TOKENS ============================ */
+:root{
+  --teal:#204D58;       /* petróleo — tradição/elegância */
+  --teal-deep:#173A43;
+  --rose:#E0C3C3;       /* nude rosado */
+  --rose-soft:#EBD6D6;
+  --cream:#F8F7F3;      /* fundo principal */
+  --sand:#E0D0C1;       /* madeira/barro */
+  --sage:#A3A89B;       /* verde acinzentado */
+  --ink:#22383E;        /* texto sobre claro */
+  --ink-soft:#5C6B6E;
+  --line:#D8CFC4;
+  --shadow:24px 28px 60px -32px rgba(32,77,88,.45);
+  --serif:"Mirage",Georgia,serif;
+  --sans:"Montserrat",system-ui,sans-serif;
+  --script:"Edwardian","Mirage",cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans); font-weight:300; color:var(--ink);
+  background:var(--cream); line-height:1.65; -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+/* textura analógica (grão) sobre tudo */
+body::after{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:9999;
+  opacity:.05; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.serif{font-family:var(--serif)}
+em,.it{font-style:italic}
+.script{font-family:var(--script); font-style:normal}
+
+/* ============================ HERO ============================ */
+.hero{
+  position:relative; min-height:100vh; display:grid; grid-template-columns:1.05fr .95fr;
+  background:var(--teal); color:var(--cream); overflow:hidden;
+}
+.hero__left{
+  position:relative; z-index:2; padding:clamp(32px,5vw,76px);
+  display:flex; flex-direction:column; justify-content:space-between; gap:40px;
+}
+.brand{display:flex; align-items:center; gap:14px}
+.brand .sym{width:46px; color:var(--cream); flex:none}
+.brand .wordmark{line-height:1}
+.brand .wordmark b{
+  font-family:var(--serif); font-weight:400; font-size:1.55rem; letter-spacing:.5px;
+  display:block; color:var(--cream);
+}
+.brand .wordmark b em{font-style:italic}
+.brand .wordmark span{
+  font-size:.62rem; letter-spacing:.42em; text-transform:uppercase;
+  color:var(--rose); display:block; margin-top:5px; padding-left:2px;
+}
+.hero__headline{max-width:560px}
+.eyebrow{
+  font-size:.7rem; letter-spacing:.4em; text-transform:uppercase; color:var(--sage);
+  margin-bottom:24px; display:flex; align-items:center; gap:14px;
+}
+.eyebrow::before{content:""; width:34px; height:1px; background:var(--sage)}
+.hero h1{
+  font-family:var(--serif); font-weight:400; color:var(--cream);
+  font-size:clamp(2.5rem,5.4vw,4.4rem); line-height:1.04; letter-spacing:-.5px;
+}
+.hero h1 em{font-style:italic; color:var(--rose)}
+.hero h1 .script{font-size:1.25em; color:var(--rose); font-style:normal}
+.hero__sub{
+  margin-top:26px; font-size:1.06rem; font-weight:300; color:#DCE4E3; max-width:480px;
+}
+.hero__meta{
+  display:flex; flex-wrap:wrap; gap:10px 26px; align-items:center;
+  font-size:.78rem; letter-spacing:.04em; color:#B9C8C8;
+}
+.hero__meta span{display:inline-flex; align-items:center; gap:9px}
+.hero__meta span::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--rose)}
+.scroll-cue{
+  display:inline-flex; align-items:center; gap:12px; font-size:.72rem;
+  letter-spacing:.32em; text-transform:uppercase; color:var(--sage);
+  text-decoration:none; align-self:flex-start;
+}
+.scroll-cue .arrow{
+  width:38px; height:38px; border:1px solid var(--sage); border-radius:50%;
+  display:grid; place-items:center; transition:.4s;
+}
+.scroll-cue:hover .arrow{background:var(--rose); border-color:var(--rose); color:var(--teal); transform:translateY(4px)}
+
+.hero__right{position:relative; overflow:hidden}
+.hero__right img{
+  width:100%; height:100%; object-fit:cover; object-position:center 30%;
+  filter:sepia(.18) saturate(.92) contrast(1.02) brightness(.98);
+}
+.hero__right::before{ /* véu petróleo pra integrar a foto */
+  content:""; position:absolute; inset:0; z-index:1;
+  background:linear-gradient(120deg, var(--teal) 0%, rgba(32,77,88,.25) 32%, rgba(32,77,88,0) 60%);
+}
+.hero__right::after{ /* moldura interna */
+  content:""; position:absolute; inset:26px; z-index:2; border:1px solid rgba(248,247,243,.28);
+}
+.hero__quote{
+  position:absolute; z-index:3; left:42px; bottom:42px; right:42px;
+  font-family:var(--serif); font-style:italic; font-size:1.15rem; color:var(--cream);
+  text-shadow:0 2px 20px rgba(23,58,67,.6);
+}
+
+/* ============================ MANIFESTO ============================ */
+.manifesto{
+  background:var(--cream); padding:clamp(64px,9vw,120px) clamp(24px,6vw,80px);
+  display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(28px,4vw,56px);
+  max-width:1200px; margin:0 auto;
+}
+.manifesto__lead{grid-column:1 / -1; max-width:780px; margin-bottom:18px}
+.manifesto__lead h2{
+  font-family:var(--serif); font-weight:400; font-size:clamp(1.8rem,3.4vw,2.7rem);
+  line-height:1.18; color:var(--teal); letter-spacing:-.3px;
+}
+.manifesto__lead h2 em{font-style:italic; color:var(--sage)}
+.pillar{padding-top:26px; border-top:1px solid var(--line)}
+.pillar .n{
+  font-family:var(--serif); font-style:italic; font-size:1.1rem; color:var(--rose);
+  display:block; margin-bottom:12px;
+}
+.pillar h3{font-family:var(--serif); font-weight:500; font-size:1.18rem; color:var(--teal); margin-bottom:8px}
+.pillar p{font-size:.94rem; color:var(--ink-soft)}
+
+/* ============================ FORMULÁRIO ============================ */
+.form-wrap{
+  position:relative; background:var(--teal); color:var(--cream);
+  padding:clamp(60px,8vw,110px) clamp(20px,5vw,40px);
+}
+.form-card{
+  max-width:760px; margin:0 auto; background:var(--cream); color:var(--ink);
+  border-radius:6px; box-shadow:var(--shadow); overflow:hidden;
+}
+.form-card__head{
+  background:var(--rose-soft); padding:clamp(34px,5vw,52px) clamp(28px,5vw,56px) clamp(30px,4vw,42px);
+  position:relative; border-bottom:1px solid var(--line);
+}
+.form-card__head .sym{width:42px; color:var(--teal); margin-bottom:20px}
+.form-card__head .step{
+  font-size:.68rem; letter-spacing:.34em; text-transform:uppercase; color:var(--teal);
+  opacity:.75; margin-bottom:14px;
+}
+.form-card__head h2{
+  font-family:var(--serif); font-weight:400; font-size:clamp(1.7rem,3.6vw,2.5rem);
+  line-height:1.1; color:var(--teal); letter-spacing:-.3px;
+}
+.form-card__head h2 em{font-style:italic}
+.form-card__head p{margin-top:14px; font-size:.96rem; color:#7B6E6E; max-width:520px}
+
+form{padding:clamp(30px,5vw,52px) clamp(28px,5vw,56px) clamp(36px,5vw,56px)}
+.fset{border:none; margin-bottom:38px}
+.fset__legend{
+  font-family:var(--serif); font-style:italic; font-size:1.25rem; color:var(--teal);
+  margin-bottom:22px; display:flex; align-items:baseline; gap:12px;
+}
+.fset__legend small{
+  font-family:var(--sans); font-style:normal; font-size:.64rem; letter-spacing:.3em;
+  text-transform:uppercase; color:var(--sage);
+}
+.field{margin-bottom:22px}
+.field label{
+  display:block; font-size:.72rem; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--ink-soft); margin-bottom:9px; font-weight:500;
+}
+.field label .req{color:var(--rose); font-weight:700}
+.field input, .field select, .field textarea{
+  width:100%; font-family:var(--sans); font-size:1rem; font-weight:300; color:var(--ink);
+  background:transparent; border:none; border-bottom:1.5px solid var(--line);
+  padding:11px 2px; transition:.3s; border-radius:0;
+}
+.field textarea{resize:vertical; min-height:96px; line-height:1.6}
+.field select{appearance:none; cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%235C6B6E' stroke-width='1.6'%3E%3Cpath d='M3 5l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 4px center;
+}
+.field input:focus, .field select:focus, .field textarea:focus{
+  outline:none; border-bottom-color:var(--teal);
+}
+.field input::placeholder, .field textarea::placeholder{color:#B7AFA4}
+.grid-2{display:grid; grid-template-columns:1fr 1fr; gap:0 28px}
+
+/* opções em "chips/cards" */
+.chips{display:flex; flex-wrap:wrap; gap:10px}
+.chip{position:relative}
+.chip input{position:absolute; opacity:0; inset:0; cursor:pointer}
+.chip span{
+  display:inline-block; padding:11px 18px; border:1.5px solid var(--line); border-radius:40px;
+  font-size:.88rem; color:var(--ink-soft); transition:.25s; cursor:pointer; background:#fff;
+}
+.chip input:checked + span{
+  background:var(--teal); border-color:var(--teal); color:var(--cream);
+  box-shadow:0 8px 18px -10px rgba(32,77,88,.6);
+}
+.chip input:focus-visible + span{outline:2px solid var(--rose); outline-offset:2px}
+
+.consent{display:flex; gap:12px; align-items:flex-start; margin-top:6px; font-size:.84rem; color:var(--ink-soft)}
+.consent input{margin-top:4px; accent-color:var(--teal); width:16px; height:16px; flex:none}
+
+.submit-row{margin-top:34px; display:flex; flex-direction:column; gap:16px; align-items:center}
+.btn{
+  font-family:var(--sans); font-weight:500; font-size:.92rem; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--cream); background:var(--teal);
+  border:none; border-radius:46px; padding:18px 46px; cursor:pointer;
+  display:inline-flex; align-items:center; gap:14px; transition:.3s;
+  box-shadow:0 16px 30px -14px rgba(32,77,88,.7);
+}
+.btn:hover{background:var(--teal-deep); transform:translateY(-2px); gap:20px}
+.btn .arrow{transition:.3s}
+.form-note{font-size:.78rem; color:var(--ink-soft); text-align:center; max-width:420px}
+
+/* estado de sucesso */
+.success{display:none; padding:clamp(48px,7vw,80px) clamp(28px,5vw,56px); text-align:center}
+.success.show{display:block; animation:rise .7s ease both}
+.success .sym{width:60px; color:var(--teal); margin:0 auto 26px}
+.success h2{font-family:var(--serif); font-weight:400; font-size:clamp(1.8rem,4vw,2.6rem); color:var(--teal); line-height:1.1}
+.success h2 em{font-style:italic; color:var(--sage)}
+.success p{margin:18px auto 0; max-width:440px; color:var(--ink-soft)}
+.success a.wa{margin-top:30px; display:inline-flex}
+
+/* ============================ RODAPÉ ============================ */
+footer{
+  background:var(--teal-deep); color:#AEC0C0; text-align:center;
+  padding:clamp(46px,6vw,72px) 24px; font-size:.82rem; letter-spacing:.04em;
+}
+footer .sym{width:40px; color:var(--rose); margin:0 auto 20px}
+footer .fname{font-family:var(--serif); font-size:1.4rem; color:var(--cream); letter-spacing:.5px}
+footer .fname em{font-style:italic}
+footer .fsub{font-size:.62rem; letter-spacing:.4em; text-transform:uppercase; color:var(--sage); margin-top:6px}
+footer .flinks{margin-top:24px; display:flex; gap:24px; justify-content:center; flex-wrap:wrap}
+footer a{color:#AEC0C0; text-decoration:none; transition:.25s}
+footer a:hover{color:var(--rose)}
+footer .copy{margin-top:28px; font-size:.72rem; color:#6C8284}
+
+/* ============================ MOVIMENTO ============================ */
+.reveal{opacity:0; transform:translateY(26px); transition:.9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1; transform:none}
+@keyframes rise{from{opacity:0; transform:translateY(20px)} to{opacity:1; transform:none}}
+
+/* ============================ RESPONSIVO ============================ */
+@media(max-width:880px){
+  .hero{grid-template-columns:1fr; min-height:auto}
+  .hero__right{min-height:46vh; order:-1}
+  .hero__right::after{inset:16px}
+  .manifesto{grid-template-columns:1fr}
+  .grid-2{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  .hero__quote{left:26px; right:26px; bottom:26px; font-size:1rem}
+  .form-card{border-radius:0}
+}
+</style>
+</head>
+<body>
+
+<!-- símbolo reutilizável (inline) -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="casa" viewBox="0 0 300 384" fill="none" stroke="currentColor"
+          stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M150 8 L292 150 L8 150 Z"/>
+    <path d="M40 150 V376 H260 V150"/>
+    <path d="M80 150 A70 70 0 0 1 220 150"/>
+    <path d="M112 150 A38 38 0 0 1 188 150"/>
+    <line x1="150" y1="150" x2="150" y2="80"/>
+    <line x1="150" y1="150" x2="98" y2="98"/>
+    <line x1="150" y1="150" x2="202" y2="98"/>
+    <line x1="95" y1="150" x2="95" y2="376"/>
+    <line x1="150" y1="150" x2="150" y2="376" stroke-width="5"/>
+    <line x1="205" y1="150" x2="205" y2="376"/>
+    <line x1="40" y1="306" x2="260" y2="306"/>
+    <path d="M40 306 V250 A27.5 27.5 0 0 1 95 250 V306"/>
+    <path d="M150 306 V250 A27.5 27.5 0 0 0 95 250"/>
+    <path d="M150 306 V250 A27.5 27.5 0 0 1 205 250"/>
+    <path d="M205 250 A27.5 27.5 0 0 1 260 250 V306"/>
+  </symbol>
+</svg>
+
+<!-- ============================ HERO ============================ -->
+<header class="hero">
+  <div class="hero__left">
+    <div class="brand">
+      <svg class="sym"><use href="#casa"/></svg>
+      <span class="wordmark">
+        <b>Casa<em>Bela</em></b>
+        <span>por Luane Melo</span>
+      </span>
+    </div>
+
+    <div class="hero__headline">
+      <p class="eyebrow">Arquitetura tradicional · projetos para todo o Brasil</p>
+      <h1>Para quem cansou<br>de casas <em>quadradas.</em></h1>
+      <p class="hero__sub">
+        O beiral que faz sombra. A varanda que faz o ar circular. A casa que tem
+        cara de casa — não de clínica. Projetada por quem é engenheira civil
+        <em>e</em> arquiteta, com lógica de obra do primeiro traço ao último tijolo.
+      </p>
+      <div class="hero__meta" style="margin-top:28px">
+        <span>Eng. civil + arquiteta</span>
+        <span>Atendimento direto com a CEO</span>
+        <span>Presencial no RN · à distância pro Brasil</span>
+      </div>
+    </div>
+
+    <a class="scroll-cue" href="#aplicar">
+      Aplique para seu projeto
+      <span class="arrow">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 2v10M3 8l4 4 4-4"/></svg>
+      </span>
+    </a>
+  </div>
+
+  <div class="hero__right">
+    <img src="assets/luane-hero.jpg" alt="Luane Melo — arquiteta e engenheira civil, Casa Bela" />
+    <p class="hero__quote">“Uma casa não precisa ser grande. Precisa ser <em>bem pensada.</em>”</p>
+  </div>
+</header>
+
+<!-- ============================ MANIFESTO ============================ -->
+<section class="manifesto">
+  <div class="manifesto__lead reveal">
+    <h2>Casas padrão resolvem o problema de quem constrói.<br>
+    <em>A sua casa</em> tem que resolver o problema de quem mora nela.</h2>
+  </div>
+
+  <div class="pillar reveal">
+    <span class="n">i.</span>
+    <h3>Projeto com lógica de obra</h3>
+    <p>Engenheira civil e arquiteta na mesma pessoa. O traço já nasce sabendo o
+    custo, o prazo e como vai sair do papel — menos retrabalho, mais previsibilidade.</p>
+  </div>
+
+  <div class="pillar reveal">
+    <span class="n">ii.</span>
+    <h3>Arquitetura tradicional, viva</h3>
+    <p>Telhado, beiral, varanda, pé-direito, luz natural e ventilação cruzada.
+    Conforto que vem da arquitetura — não do ar-condicionado ligado o dia inteiro.</p>
+  </div>
+
+  <div class="pillar reveal">
+    <span class="n">iii.</span>
+    <h3>Direto com a CEO</h3>
+    <p>Sem intermediário, sem telefone sem fim. Você conversa com quem assina o
+    projeto, do briefing à entrega — no RN presencial e à distância pro Brasil todo.</p>
+  </div>
+</section>
+
+<!-- ============================ FORMULÁRIO ============================ -->
+<section class="form-wrap" id="aplicar">
+  <div class="form-card reveal">
+
+    <div class="form-card__head">
+      <svg class="sym"><use href="#casa"/></svg>
+      <p class="step">Aplicação de projeto · leva ~2 minutos</p>
+      <h2>Vamos pensar a sua <em>casa bela?</em></h2>
+      <p>Conte um pouco sobre você e sobre o que você sonha. A Luane lê cada
+      aplicação pessoalmente e responde com os próximos passos — incluindo a
+      consultoria, porta de entrada pra quem ainda está organizando o projeto.</p>
+    </div>
+
+    <form id="aplicacao" novalidate>
+      <!-- 1 · Sobre você -->
+      <fieldset class="fset">
+        <legend class="fset__legend">Sobre você <small>01 / 03</small></legend>
+        <div class="field">
+          <label for="nome">Nome completo <span class="req">*</span></label>
+          <input id="nome" name="nome" type="text" placeholder="Como você se chama?" required />
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="whats">WhatsApp <span class="req">*</span></label>
+            <input id="whats" name="whatsapp" type="tel" placeholder="(00) 00000-0000" required />
+          </div>
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" placeholder="voce@email.com" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="cidade">Cidade / Estado <span class="req">*</span></label>
+          <input id="cidade" name="cidade" type="text" placeholder="Onde será o projeto?" required />
+        </div>
+      </fieldset>
+
+      <!-- 2 · Sobre o projeto -->
+      <fieldset class="fset">
+        <legend class="fset__legend">Sobre o projeto <small>02 / 03</small></legend>
+
+        <div class="field">
+          <label>Que tipo de projeto é? <span class="req">*</span></label>
+          <div class="chips" role="radiogroup">
+            <label class="chip"><input type="radio" name="tipo" value="Residencial — construir" required><span>Casa nova</span></label>
+            <label class="chip"><input type="radio" name="tipo" value="Reforma"><span>Reforma</span></label>
+            <label class="chip"><input type="radio" name="tipo" value="Comercial"><span>Comercial</span></label>
+            <label class="chip"><input type="radio" name="tipo" value="Ainda decidindo"><span>Ainda decidindo</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Em que etapa você está?</label>
+          <div class="chips" role="radiogroup">
+            <label class="chip"><input type="radio" name="etapa" value="Procurando terreno"><span>Procurando terreno</span></label>
+            <label class="chip"><input type="radio" name="etapa" value="Terreno comprado"><span>Já tenho o terreno</span></label>
+            <label class="chip"><input type="radio" name="etapa" value="Tenho planta/projeto"><span>Já tenho uma planta</span></label>
+            <label class="chip"><input type="radio" name="etapa" value="Pronto pra começar"><span>Pronta pra começar</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="incomoda">O que te fez cansar das casas quadradas? <span class="req">*</span></label>
+          <textarea id="incomoda" name="incomoda" required
+            placeholder="O que você quer sentir ao chegar em casa? O que te incomoda nas casas de hoje? Pode escrever do seu jeito."></textarea>
+        </div>
+      </fieldset>
+
+      <!-- 3 · Detalhes -->
+      <fieldset class="fset">
+        <legend class="fset__legend">Para a Luane se organizar <small>03 / 03</small></legend>
+        <div class="grid-2">
+          <div class="field">
+            <label for="prazo">Quando você quer começar?</label>
+            <select id="prazo" name="prazo">
+              <option value="" selected>Selecione</option>
+              <option>O quanto antes</option>
+              <option>Nos próximos 3 meses</option>
+              <option>Daqui a 6 meses</option>
+              <option>Ainda planejando</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="atendimento">Como prefere o atendimento?</label>
+            <select id="atendimento" name="atendimento">
+              <option value="" selected>Selecione</option>
+              <option>Presencial (RN)</option>
+              <option>À distância (Brasil)</option>
+              <option>Tanto faz</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Faixa de investimento prevista no projeto</label>
+          <div class="chips" role="radiogroup">
+            <label class="chip"><input type="radio" name="investimento" value="Até 400k"><span>Até R$400 mil</span></label>
+            <label class="chip"><input type="radio" name="investimento" value="400-800k"><span>R$400–800 mil</span></label>
+            <label class="chip"><input type="radio" name="investimento" value="800k+"><span>Acima de R$800 mil</span></label>
+            <label class="chip"><input type="radio" name="investimento" value="Quero entender"><span>Ainda quero entender</span></label>
+          </div>
+        </div>
+        <label class="consent">
+          <input type="checkbox" name="consentimento" required>
+          <span>Autorizo a Casa Bela a entrar em contato comigo pelo WhatsApp e e-mail sobre o meu projeto.</span>
+        </label>
+      </fieldset>
+
+      <div class="submit-row">
+        <button class="btn" type="submit">
+          Quero minha casa bela
+          <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+        </button>
+        <p class="form-note">Ao enviar, sua aplicação abre direto na conversa com a Luane.
+        Sem robô, sem fila — leitura pessoal.</p>
+      </div>
+    </form>
+
+    <!-- sucesso -->
+    <div class="success" id="sucesso">
+      <svg class="sym"><use href="#casa"/></svg>
+      <h2>Recebido. <em>Agora é com a gente.</em></h2>
+      <p>Sua aplicação chegou. Para agilizar, abra a conversa no WhatsApp — seus
+      dados já vão preenchidos e a Luane segue dali com os próximos passos.</p>
+      <a class="btn wa" id="waLink" href="#" target="_blank" rel="noopener">
+        Abrir conversa no WhatsApp
+        <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================ RODAPÉ ============================ -->
+<footer>
+  <svg class="sym"><use href="#casa"/></svg>
+  <div class="fname">Casa<em>Bela</em></div>
+  <div class="fsub">por Luane Melo</div>
+  <div class="flinks">
+    <a href="https://www.instagram.com/luanecasabela/" target="_blank" rel="noopener">@luanecasabela</a>
+    <a href="#aplicar">Aplicar para projeto</a>
+    <a href="#">Consultoria</a>
+  </div>
+  <p class="copy">Engenharia civil + arquitetura tradicional · Projetos para todo o Brasil 🇧🇷</p>
+</footer>
+
+<script>
+/* ---- número do WhatsApp da Luane (trocar pelo real) ---- */
+const WHATSAPP = "5584000000000"; // DDI 55 + DDD 84 + número — ATUALIZAR
+
+/* revelar ao rolar */
+const io = new IntersectionObserver((es)=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} });
+},{threshold:.16});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+/* envio */
+const form = document.getElementById("aplicacao");
+form.addEventListener("submit",(ev)=>{
+  ev.preventDefault();
+  if(!form.checkValidity()){ form.reportValidity(); return; }
+  const d = new FormData(form);
+  const get = k => (d.get(k)||"—");
+  const msg =
+`Olá, Luane! Acabei de aplicar pelo site da Casa Bela ✨
+
+• Nome: ${get("nome")}
+• Cidade/Estado: ${get("cidade")}
+• Tipo de projeto: ${get("tipo")}
+• Etapa: ${get("etapa")}
+• Quando começar: ${get("prazo")}
+• Atendimento: ${get("atendimento")}
+• Investimento: ${get("investimento")}
+
+O que me fez cansar das casas quadradas:
+${get("incomoda")}`;
+
+  document.getElementById("waLink").href =
+    `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+
+  form.style.display="none";
+  const ok = document.getElementById("sucesso");
+  ok.classList.add("show");
+  ok.scrollIntoView({behavior:"smooth", block:"center"});
+});
+</script>
+</body>
+</html>
